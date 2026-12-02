@@ -1,0 +1,1 @@
+Dismiss/collapse the keyboard.

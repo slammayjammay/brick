@@ -1,0 +1,1156 @@
+# ---- Host field detect ----
+
+[config.on_host_field_detect]
+text = { kind = "text", commands = [ "$SwitchLayout:az" ] }
+integer = { kind = "integer", commands = [ "$SwitchLayout:numbers" ] }
+decimal = { kind = "decimal", commands = [ "$SwitchLayout:numbers" ] }
+phone = { kind = "phone", commands = [ "$SwitchLayout:numbers" ] }
+cap_sentences = { kind = "text", capitalization = "sentences", commands = [ "$SwitchLayout:az", "$SwitchLayout:az_upper:1" ] }
+cap_characters = { kind = "text", capitalization = "characters", commands = [ "$SwitchLayout:az_upper" ] }
+any_field = { commands = [ "$SwitchLayout:az" ] }
+
+# ---- end Host field detect ----
+
+# ---- Global config ----
+
+[global.layouts_config]
+display_mode = "docked"
+gesture_threshold = 25
+hold = { delay = 400 }
+repeat = { delay = 400, rate = 40 }
+
+[global.layouts_config.geometry]
+left = 0.0
+lift = 0.0
+width = 1.0
+height = 0.5
+
+[global.layouts_config.notifier]
+position = [ 0.0, 0.75, 1.0, 1.0 ]
+timeout = 2000
+
+[global.layouts_config.overlay]
+position = [ 0.6, 0.6, 0.95, 0.95 ]
+
+[global.layouts_config.theme]
+container_bg = "#000000ff"
+keyboard_border = "#9d462fff"
+key_bg = "#5b291cff"
+key_fg = "#ffffffd9"
+key_pressed_bg = "#732d1aff"
+key_pressed_fg = "#ffffffff"
+overlay_bg = "#a25740ff"
+overlay_fg = "#ffffffff"
+notifier_bg = "#d07245ff"
+notifier_fg = "#ffffffff"
+buffer_cursor = "#ffcbadff"
+buffer_goalpost = "#ffcbadff"
+buffer_goalpost_ends = "#ff722fff"
+buffer_highlight = "#f88359b2"
+buffer_unfocused_scrim = "#5b291c66"
+
+[global.layouts_config.vibrate]
+action_start = "VirtualKey"
+action_cancel = ""
+action_choose = "VirtualKey"
+
+# ---- end Global config ----
+
+# ---- Layout: az ----
+
+[layouts.az.config.grid_weights]
+rows = [ 0.42, 0.42, 0.16 ]
+cols = [ 0.42, 0.42, 0.16 ]
+
+[layouts.az.cells.r0c0]
+label = "h"
+center = { label = "h", command = "$KeyOrInsert:h" }
+left = "th"
+right = { label = "f", command = "$KeyOrInsert:f" }
+down = { label = "c", command = "$KeyOrInsert:c" }
+left_up = "ch"
+left_down = "sh"
+left_right = "gh"
+right_left = { label = "v", command = "$KeyOrInsert:v" }
+down_up = { label = "j", command = "$KeyOrInsert:j" }
+down_up_right = "have"
+up_left = "-"
+up_left_down = "_"
+up_left_right = "/"
+up_right = "'"
+up_right_down = "\""
+up_right_left = ";"
+up_right_left_down = ":"
+up_down = "."
+up_down_left = ", "
+up_down_right = { label = ". ", command = [ ". ", "$SwitchLayout:az_upper:1" ] }
+up_down_up = "!"
+up_down_up_left = "?"
+
+[layouts.az.cells.r0c1]
+label = "r"
+center = { label = "r", command = "$KeyOrInsert:r" }
+left = { label = "x", command = "$KeyOrInsert:x" }
+left_up = { label = "q", command = "$KeyOrInsert:q" }
+left_up_right = "qu"
+up = { label = "l", command = "$KeyOrInsert:l" }
+right = { label = "m", command = "$KeyOrInsert:m" }
+down = { label = "w", command = "$KeyOrInsert:w" }
+down_left = "wh"
+down_up_down = "what"
+
+[layouts.az.cells.r0c2]
+label = "$modifier_list"
+center = { label = "123", command = "$SwitchLayout:numbers" }
+up = { label = "⬚", command = "$ResizerEnter" }
+up_down = { label = "abc", command = [ "$SwitchLayout:az_buffer", "$SetTarget:buffer" ] }
+right = { label = "⌨", command = "$ShowImeSwitcher" }
+down = { label = "▼", command = "$Dismiss" }
+left = { label = "⚙", command = "$OpenApp" }
+left_up = { label = "Esc", command = "$Key:Escape" }
+left_down = { label = "Ⓒ", command = "" }
+left_down_hold_left = { label = "Ⓢ", command = "$ModifierOn:ShiftLeft" }
+left_down_hold_down = { label = "Ⓒ", command = "$ModifierOn:ControlLeft" }
+left_down_hold_up = { label = "Ⓐ", command = "$ModifierOn:AltLeft" }
+left_down_hold_right = { label = "Ⓜ", command = "$ModifierOn:MetaLeft" }
+
+[layouts.az.cells.r1c0]
+label = "a"
+center = { label = "a", command = "$KeyOrInsert:a" }
+left = { label = "i", command = "$KeyOrInsert:i" }
+left_down = "I"
+left_right = "ing"
+left_up_right = "igh"
+left_down_right = "I'm "
+up = { label = "u", command = "$KeyOrInsert:u" }
+right = { label = "e", command = "$KeyOrInsert:e" }
+down = { label = "o", command = "$KeyOrInsert:o" }
+up_down = { label = "y", command = "$KeyOrInsert:y" }
+up_down_up = "you"
+
+[layouts.az.cells.r1c1]
+label = "n"
+center = { label = "n", command = "$KeyOrInsert:n" }
+left = { label = "k", command = "$KeyOrInsert:k" }
+up = { label = "t", command = "$KeyOrInsert:t" }
+right = { label = "p", command = "$KeyOrInsert:p" }
+down = { label = "s", command = "$KeyOrInsert:s" }
+up_down = { label = "d", command = "$KeyOrInsert:d" }
+right_left = { label = "b", command = "$KeyOrInsert:b" }
+left_right = { label = "g", command = "$KeyOrInsert:g" }
+down_up = { label = "z", command = "$KeyOrInsert:z" }
+left_up = "ck"
+left_down_right_up = "good"
+up_left_down_right = "tion"
+
+[layouts.az.cells.r1c2]
+label = "⌫"
+center = { label = "⌫", command = "$Backspace", repeat = true }
+left = { label = "⇍", command = "$UndoLastInsert" }
+
+[layouts.az.cells.r2c0]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az_upper:1" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = { label = ". ", command = [ ". ", "$SwitchLayout:az_upper:1" ] }
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$BufferPull", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveAnchor:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveAnchor:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.az.cells.r2c1]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az_upper:1" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = { label = ". ", command = [ ". ", "$SwitchLayout:az_upper:1" ] }
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$BufferPull", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveActive:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveActive:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.az.cells.r2c2]
+name = "enter"
+label = "↵"
+center = { label = "↵", command = "$Enter" }
+
+# ---- end Layout: az ----
+
+# ---- Layout: az_upper ----
+
+[layouts.az_upper.config.grid_weights]
+rows = [ 0.42, 0.42, 0.16 ]
+cols = [ 0.42, 0.42, 0.16 ]
+
+[layouts.az_upper.cells.r0c0]
+label = "H"
+center = "H"
+left = "Th"
+right = "F"
+down = "C"
+left_up = "Ch"
+left_down = "Sh"
+left_right = "Gh"
+right_left = "V"
+down_up = "J"
+down_up_right = "Have"
+up_left = "-"
+up_left_down = "_"
+up_left_right = "/"
+up_right = "'"
+up_right_down = "\""
+up_right_left = ";"
+up_right_left_down = ":"
+up_down = "."
+up_down_left = ", "
+up_down_right = ". "
+up_down_up = "!"
+up_down_up_left = "?"
+
+[layouts.az_upper.cells.r0c1]
+label = "R"
+center = "R"
+left = "X"
+left_up = "Q"
+left_up_right = "Qu"
+up = "L"
+right = "M"
+down = "W"
+down_left = "Wh"
+down_up_down = "What"
+
+[layouts.az_upper.cells.r0c2]
+label = "$modifier_list"
+center = { label = "abc", command = "$SwitchLayout:az" }
+up = { label = "⬚", command = "$ResizerEnter" }
+up_down = { label = "ABC", command = [ "$SwitchLayout:az_upper_buffer", "$SetTarget:buffer" ] }
+right = { label = "⌨", command = "$ShowImeSwitcher" }
+down = { label = "▼", command = "$Dismiss" }
+left = { label = "⚙", command = "$OpenApp" }
+left_up = { label = "Esc", command = "$Key:Escape" }
+left_down = { label = "Ⓒ", command = "" }
+left_down_hold_left = { label = "Ⓢ", command = "$ModifierOn:ShiftLeft" }
+left_down_hold_down = { label = "Ⓒ", command = "$ModifierOn:ControlLeft" }
+left_down_hold_up = { label = "Ⓐ", command = "$ModifierOn:AltLeft" }
+left_down_hold_right = { label = "Ⓜ", command = "$ModifierOn:MetaLeft" }
+
+[layouts.az_upper.cells.r1c0]
+label = "A"
+center = "A"
+left = "I"
+left_down = "I"
+left_right = "Ing"
+left_up_right = "Igh"
+left_down_right = "I'm "
+up = "U"
+right = "E"
+down = "O"
+up_down = "Y"
+up_down_up = "You"
+
+[layouts.az_upper.cells.r1c1]
+label = "N"
+center = "N"
+left = "K"
+up = "T"
+right = "P"
+down = "S"
+up_down = "D"
+right_left = "B"
+left_up = "CK"
+left_right = "G"
+down_up = "Z"
+left_down_right_up = "Good"
+up_left_down_right = "Tion"
+
+[layouts.az_upper.cells.r1c2]
+label = "⌫"
+center = { label = "⌫", command = "$Backspace", repeat = true }
+left = { label = "⇍", command = "$UndoLastInsert" }
+
+[layouts.az_upper.cells.r2c0]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = ". "
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$BufferPull", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveAnchor:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveAnchor:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.az_upper.cells.r2c1]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = ". "
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$BufferPull", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveActive:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveActive:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.az_upper.cells.r2c2]
+name = "enter"
+label = "↵"
+center = { label = "↵", command = "$Enter" }
+
+# ---- end Layout: az_upper ----
+
+# ---- Layout: numbers ----
+
+[layouts.numbers.config.grid_weights]
+rows = [ 0.25, 0.25, 0.25, 0.25 ]
+cols = [ 0.285, 0.285, 0.285, 0.145 ]
+
+[layouts.numbers.cells.r0c0]
+label = "1"
+center = { label = "1", command = "$KeyOrInsert:1" }
+up = "!"
+
+[layouts.numbers.cells.r0c1]
+label = "2"
+center = { label = "2", command = "$KeyOrInsert:2" }
+up = "@"
+
+[layouts.numbers.cells.r0c2]
+label = "3"
+center = { label = "3", command = "$KeyOrInsert:3" }
+up = "#"
+
+[layouts.numbers.cells.r0c3]
+label = "$modifier_list"
+center = { label = "!@#", command = "$SwitchLayout:symbols" }
+up = { label = "⬚", command = "$ResizerEnter" }
+right = { label = "⌨", command = "$ShowImeSwitcher" }
+down = { label = "▼", command = "$Dismiss" }
+left = { label = "⚙", command = "$OpenApp" }
+left_up = { label = "Esc", command = "$Key:Escape" }
+left_down = { label = "Ⓒ", command = "" }
+left_down_hold_left = { label = "Ⓢ", command = "$ModifierOn:ShiftLeft" }
+left_down_hold_down = { label = "Ⓒ", command = "$ModifierOn:ControlLeft" }
+left_down_hold_up = { label = "Ⓐ", command = "$ModifierOn:AltLeft" }
+left_down_hold_right = { label = "Ⓜ", command = "$ModifierOn:MetaLeft" }
+
+[layouts.numbers.cells.r1c0]
+label = "4"
+center = { label = "4", command = "$KeyOrInsert:4" }
+up = "$"
+
+[layouts.numbers.cells.r1c1]
+label = "5"
+center = { label = "5", command = "$KeyOrInsert:5" }
+up = "%"
+
+[layouts.numbers.cells.r1c2]
+label = "6"
+center = { label = "6", command = "$KeyOrInsert:6" }
+up = "^"
+
+[layouts.numbers.cells.r1c3]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = ". "
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$BufferPull", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveActive:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveActive:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.numbers.cells.r2c0]
+label = "7"
+center = { label = "7", command = "$KeyOrInsert:7" }
+up = "&"
+
+[layouts.numbers.cells.r2c1]
+label = "8"
+center = { label = "8", command = "$KeyOrInsert:8" }
+up = "*"
+
+[layouts.numbers.cells.r2c2]
+label = "9"
+center = { label = "9", command = "$KeyOrInsert:9" }
+up = "("
+
+[layouts.numbers.cells.r2c3]
+label = "⌫"
+center = { label = "⌫", command = "$Backspace", repeat = true }
+left = { label = "⇍", command = "$UndoLastInsert" }
+
+[layouts.numbers.cells.r3c0]
+label = "."
+center = { label = ".", command = "$KeyOrInsert:." }
+up = "-"
+left = ","
+right = ":"
+
+[layouts.numbers.cells.r3c1]
+label = "0"
+center = { label = "0", command = "$KeyOrInsert:0" }
+up = ")"
+
+[layouts.numbers.cells.r3c2]
+label = "#"
+center = "#"
+up = "*"
+left = "-"
+right = "+"
+right_up = "="
+down = "/"
+
+[layouts.numbers.cells.r3c3]
+name = "enter"
+label = "↵"
+center = { label = "↵", command = "$Enter" }
+
+# ---- end Layout: numbers ----
+
+# ---- Layout: symbols ----
+
+[layouts.symbols.cells.r0c0]
+label = "!"
+center = "!"
+
+[layouts.symbols.cells.r0c1]
+label = "@"
+center = "@"
+
+[layouts.symbols.cells.r0c2]
+label = "#"
+center = "#"
+
+[layouts.symbols.cells.r0c3]
+label = "$"
+center = "$"
+
+[layouts.symbols.cells.r0c4]
+label = "%"
+center = "%"
+
+[layouts.symbols.cells.r0c5]
+label = "^"
+center = "^"
+
+[layouts.symbols.cells.r0c6]
+label = "$modifier_list"
+center = { label = "abc", command = "$SwitchLayout:az" }
+up = { label = "⬚", command = "$ResizerEnter" }
+right = { label = "⌨", command = "$ShowImeSwitcher" }
+down = { label = "▼", command = "$Dismiss" }
+left = { label = "⚙", command = "$OpenApp" }
+left_up = { label = "Esc", command = "$Key:Escape" }
+left_down = { label = "Ⓒ", command = "" }
+left_down_hold_left = { label = "Ⓢ", command = "$ModifierOn:ShiftLeft" }
+left_down_hold_down = { label = "Ⓒ", command = "$ModifierOn:ControlLeft" }
+left_down_hold_up = { label = "Ⓐ", command = "$ModifierOn:AltLeft" }
+left_down_hold_right = { label = "Ⓜ", command = "$ModifierOn:MetaLeft" }
+
+[layouts.symbols.cells.r1c0]
+label = "&"
+center = "&"
+
+[layouts.symbols.cells.r1c1]
+label = "*"
+center = "*"
+
+[layouts.symbols.cells.r1c2]
+label = "`"
+center = { label = "`", command = "$KeyOrInsert:`" }
+
+[layouts.symbols.cells.r1c3]
+label = "~"
+center = "~"
+
+[layouts.symbols.cells.r1c4]
+label = "-"
+center = { label = "-", command = "$KeyOrInsert:-" }
+
+[layouts.symbols.cells.r1c5]
+label = "_"
+center = "_"
+
+[layouts.symbols.cells.r2c0]
+label = "="
+center = { label = "=", command = "$KeyOrInsert:=" }
+
+[layouts.symbols.cells.r2c1]
+label = "+"
+center = "+"
+
+[layouts.symbols.cells.r2c2]
+label = ";"
+center = { label = ";", command = "$KeyOrInsert:;" }
+
+[layouts.symbols.cells.r2c3]
+label = ":"
+center = ":"
+
+[layouts.symbols.cells.r2c4]
+label = "'"
+center = { label = "'", command = "$KeyOrInsert:'" }
+
+[layouts.symbols.cells.r2c5]
+label = "\""
+center = "\""
+
+[layouts.symbols.cells.r3c0]
+label = "\\"
+center = "\\"
+
+[layouts.symbols.cells.r3c1]
+label = "|"
+center = "|"
+
+[layouts.symbols.cells.r3c2]
+label = "/"
+center = "/"
+
+[layouts.symbols.cells.r3c3]
+label = ","
+center = { label = ",", command = "$KeyOrInsert:," }
+
+[layouts.symbols.cells.r3c4]
+label = "."
+center = { label = ".", command = "$KeyOrInsert:." }
+
+[layouts.symbols.cells.r3c5]
+label = "?"
+center = "?"
+
+[layouts.symbols.cells.r3c6]
+label = "⌫"
+center = { label = "⌫", command = "$Backspace", repeat = true }
+left = { label = "⇍", command = "$UndoLastInsert" }
+
+[layouts.symbols.cells.r4c0]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az_upper:1" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = ". "
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$BufferPull", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveAnchor:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveAnchor:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.symbols.cells.r4c1]
+label = "<"
+center = "<"
+up = ">"
+
+[layouts.symbols.cells.r4c2]
+label = "{"
+center = "{"
+up = "}"
+
+[layouts.symbols.cells.r4c3]
+label = "["
+center = "["
+up = "]"
+
+[layouts.symbols.cells.r4c4]
+label = "("
+center = "("
+up = ")"
+
+[layouts.symbols.cells.r4c5]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az_upper:1" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = ". "
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$BufferPull", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveActive:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveActive:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.symbols.cells.r4c6]
+name = "enter"
+label = "↵"
+center = { label = "↵", command = "$Enter" }
+
+# ---- end Layout: symbols ----
+
+# ---- Layout: mover ----
+
+[layouts.mover.config.grid_weights]
+rows = [ 0.7, 0.15, 0.15 ]
+cols = [ 0.5, 0.5 ]
+
+[layouts.mover.buffer]
+view = [ [ 0, 0 ], [ 0, 1 ] ]
+
+[layouts.mover.cells.r1c0]
+label = "▤"
+center = { label = "▤⇵", command = "$SetTarget" }
+up = { label = "▤↑", command = "$SetTarget:host" }
+down = { label = "▤↓", command = "$SetTarget:buffer" }
+down_up = { label = "𐄂", command = "$BufferReset" }
+left_down = { label = "⤓", command = "$BufferPull" }
+left_up = { label = "⤒⤒", command = [ "$SetTarget:host", "$SelectAllText", "$BufferCommit", "$SetTarget:buffer" ] }
+left_right = { label = "⊢⊣", command = "$BufferSelectionSwitchPost" }
+
+[layouts.mover.cells.r1c1]
+label = "$modifier_list"
+center = { label = "abc", command = [ "$SwitchLayout:az", "$SetTarget:host" ] }
+up = { label = "⬚", command = "$ResizerEnter" }
+right = { label = "⌨", command = "$ShowImeSwitcher" }
+down = { label = "▼", command = "$Dismiss" }
+left = { label = "⚙", command = "$OpenApp" }
+left_up = { label = "Esc", command = "$Key:Escape" }
+left_down = { label = "Ⓒ", command = "" }
+left_down_hold_left = { label = "Ⓢ", command = "$ModifierOn:ShiftLeft" }
+left_down_hold_down = { label = "Ⓒ", command = "$ModifierOn:ControlLeft" }
+left_down_hold_up = { label = "Ⓐ ", command = "$ModifierOn:AltLeft" }
+left_down_hold_right = { label = "Ⓜ", command = "$ModifierOn:MetaLeft" }
+
+[layouts.mover.cells.r2c0]
+label = "✜"
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+right_left_right = { label = "↠", command = "$Key:End" }
+up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+
+[layouts.mover.cells.r2c1]
+label = "⊢⊣"
+center = { label = "⇄", command = "$BufferSelectionSwitchPost" }
+left = { label = "↤", command = "$SelectionMoveActive:-1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home:ShiftLeft" }
+right = { label = "↦", command = "$SelectionMoveActive:1", repeat = true }
+right_left_right = { label = "↠", command = "$Key:End:ShiftLeft" }
+up = { label = "↥", command = "$SelectionMoveActive:0:-1", repeat = true }
+down = { label = "↧", command = "$SelectionMoveActive:0:1", repeat = true }
+hold_left = { label = "↤", command = "$SelectionMoveAnchor:-1", repeat = true }
+hold_right = { label = "↦", command = "$SelectionMoveAnchor:1", repeat = true }
+hold_up = { label = "↥", command = "$SelectionMoveAnchor:0:-1", repeat = true }
+hold_down = { label = "↧", command = "$SelectionMoveAnchor:0:1", repeat = true }
+
+# ---- end Layout: mover ----
+
+# ---- Layout: az_buffer ----
+
+[layouts.az_buffer.config.grid_weights]
+rows = [ 0.167, 0.35, 0.35, 0.133 ]
+cols = [ 0.42, 0.42, 0.16 ]
+
+[layouts.az_buffer.config.geometry]
+left = 0.0
+lift = 0.0
+width = 1.0
+height = 0.6
+
+[layouts.az_buffer.buffer]
+view = [ [ 0, 0 ], [ 0, 1 ] ]
+
+[layouts.az_buffer.cells.r0c0]
+name = "empty"
+
+[layouts.az_buffer.cells.r0c1]
+name = "empty"
+
+[layouts.az_buffer.cells.r0c2]
+label = "▤"
+center = { label = "▤⇵", command = "$SetTarget" }
+up = { label = "▤↑", command = "$SetTarget:host" }
+down = { label = "▤↓", command = "$SetTarget:buffer" }
+down_up = { label = "𐄂", command = "$BufferReset" }
+left_down = { label = "⤓", command = "$BufferPull" }
+left_up = { label = "⤒", command = "$BufferCommit" }
+left_up_down = { label = "⤒⤒", command = [ "$SetTarget:host", "$SelectAllText", "$BufferCommit", "$SetTarget:buffer" ] }
+left_right = { label = "⊢⊣", command = "$BufferSelectionSwitchPost" }
+
+[layouts.az_buffer.cells.r1c0]
+label = "h"
+center = { label = "h", command = "$KeyOrInsert:h" }
+left = "th"
+right = { label = "f", command = "$KeyOrInsert:f" }
+down = { label = "c", command = "$KeyOrInsert:c" }
+left_up = "ch"
+left_down = "sh"
+right_left = { label = "v", command = "$KeyOrInsert:v" }
+down_up = { label = "j", command = "$KeyOrInsert:j" }
+down_up_right = "have"
+up_left = "-"
+up_left_down = "_"
+up_left_right = "/"
+up_right = "'"
+up_right_down = "\""
+up_right_left = ";"
+up_right_left_down = ":"
+up_down_left = ", "
+up_down_right = { label = ". ", command = [ ". ", "$SwitchLayout:az_upper_buffer:1" ] }
+up_down_up = "!"
+up_down_up_left = "?"
+left_right = "gh"
+up_down = "."
+
+[layouts.az_buffer.cells.r1c1]
+label = "r"
+center = { label = "r", command = "$KeyOrInsert:r" }
+left = { label = "x", command = "$KeyOrInsert:x" }
+left_up = { label = "q", command = "$KeyOrInsert:q" }
+left_up_right = "qu"
+up = { label = "l", command = "$KeyOrInsert:l" }
+right = { label = "m", command = "$KeyOrInsert:m" }
+down = { label = "w", command = "$KeyOrInsert:w" }
+down_up_down = "what"
+down_left = "wh"
+
+[layouts.az_buffer.cells.r1c2]
+label = "$modifier_list"
+center = { label = "123", command = [ "$SetTarget:host", "$SwitchLayout:az" ] }
+up = { label = "⬚", command = "$ResizerEnter" }
+right = { label = "⌨", command = "$ShowImeSwitcher" }
+down = { label = "▼", command = "$Dismiss" }
+left = { label = "⚙", command = "$OpenApp" }
+left_up = { label = "Esc", command = "$Key:Escape" }
+left_down = { label = "Ⓒ", command = "" }
+left_down_hold_left = { label = "Ⓢ", command = "$ModifierOn:ShiftLeft" }
+left_down_hold_down = { label = "Ⓒ", command = "$ModifierOn:ControlLeft" }
+left_down_hold_up = { label = "Ⓐ", command = "$ModifierOn:AltLeft" }
+left_down_hold_right = { label = "Ⓜ", command = "$ModifierOn:MetaLeft" }
+
+[layouts.az_buffer.cells.r2c0]
+label = "a"
+center = { label = "a", command = "$KeyOrInsert:a" }
+left = { label = "i", command = "$KeyOrInsert:i" }
+left_down = "I"
+left_down_right = "I'm "
+up = { label = "u", command = "$KeyOrInsert:u" }
+right = { label = "e", command = "$KeyOrInsert:e" }
+down = { label = "o", command = "$KeyOrInsert:o" }
+up_down = { label = "y", command = "$KeyOrInsert:y" }
+up_down_up = "you"
+left_right = "ing"
+left_up_right = "igh"
+
+[layouts.az_buffer.cells.r2c1]
+label = "n"
+center = { label = "n", command = "$KeyOrInsert:n" }
+left = { label = "k", command = "$KeyOrInsert:k" }
+up = { label = "t", command = "$KeyOrInsert:t" }
+right = { label = "p", command = "$KeyOrInsert:p" }
+down = { label = "s", command = "$KeyOrInsert:s" }
+up_down = { label = "d", command = "$KeyOrInsert:d" }
+right_left = { label = "b", command = "$KeyOrInsert:b" }
+left_right = { label = "g", command = "$KeyOrInsert:g" }
+down_up = { label = "z", command = "$KeyOrInsert:z" }
+left_up = "ck"
+left_down_right_up = "good"
+up_left_down_right = "tion"
+
+[layouts.az_buffer.cells.r2c2]
+label = "⌫"
+center = { label = "⌫", command = "$Backspace", repeat = true }
+left = { label = "⇍", command = "$UndoLastInsert" }
+
+[layouts.az_buffer.cells.r3c0]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az_upper_buffer:1" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper_buffer" }
+up_down_right = { label = ". ", command = [ ". ", "$SwitchLayout:az_upper:1" ] }
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveAnchor:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveAnchor:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.az_buffer.cells.r3c1]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az_upper_buffer:1" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper_buffer" }
+up_down_right = { label = ". ", command = [ ". ", "$SwitchLayout:az_upper:1" ] }
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveActive:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveActive:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.az_buffer.cells.r3c2]
+name = "enter"
+label = "↵"
+center = { label = "↵", command = "$Enter" }
+
+# ---- end Layout: az_buffer ----
+
+# ---- Layout: az_upper_buffer ----
+
+[layouts.az_upper_buffer.config.grid_weights]
+rows = [ 0.167, 0.35, 0.35, 0.133 ]
+cols = [ 0.42, 0.42, 0.16 ]
+
+[layouts.az_upper_buffer.config.geometry]
+left = 0.0
+lift = 0.0
+width = 1.0
+height = 0.6
+
+[layouts.az_upper_buffer.buffer]
+view = [ [ 0, 0 ], [ 0, 1 ] ]
+
+[layouts.az_upper_buffer.cells.r0c0]
+name = "empty"
+
+[layouts.az_upper_buffer.cells.r0c1]
+name = "empty"
+
+[layouts.az_upper_buffer.cells.r0c2]
+label = "▤"
+center = { label = "▤⇵", command = "$SetTarget" }
+up = { label = "▤↑", command = "$SetTarget:host" }
+down = { label = "▤↓", command = "$SetTarget:buffer" }
+down_up = { label = "𐄂", command = "$BufferReset" }
+left_down = { label = "⤓", command = "$BufferPull" }
+left_up = { label = "⤒", command = "$BufferCommit" }
+left_up_down = { label = "⤒⤒", command = [ "$SetTarget:host", "$SelectAllText", "$BufferCommit", "$SetTarget:buffer" ] }
+left_right = { label = "⊢⊣", command = "$BufferSelectionSwitchPost" }
+
+[layouts.az_upper_buffer.cells.r1c0]
+label = "H"
+center = "H"
+left = "Th"
+right = "F"
+down = "C"
+left_up = "Ch"
+left_down = "Sh"
+right_left = "V"
+down_up = "J"
+down_up_right = "Have"
+up_left = "-"
+up_left_down = "_"
+up_left_right = "/"
+up_right = "'"
+up_right_down = "\""
+up_right_left = ";"
+up_right_left_down = ":"
+up_down_left = ", "
+up_down_right = ". "
+up_down_up = "!"
+up_down_up_left = "?"
+left_right = "Gh"
+up_down = "."
+
+[layouts.az_upper_buffer.cells.r1c1]
+label = "R"
+center = "R"
+left = "X"
+left_up = "Q"
+left_up_right = "Qu"
+up = "L"
+right = "M"
+down = "W"
+down_up_down = "What"
+down_left = "Wh"
+
+[layouts.az_upper_buffer.cells.r1c2]
+label = "$modifier_list"
+center = { label = "abc", command = "$SwitchLayout:az_buffer" }
+up = { label = "⬚", command = "$ResizerEnter" }
+right = { label = "⌨", command = "$ShowImeSwitcher" }
+down = { label = "▼", command = "$Dismiss" }
+left = { label = "⚙", command = "$OpenApp" }
+left_up = { label = "Esc", command = "$Key:Escape" }
+left_down = { label = "Ⓒ", command = "" }
+left_down_hold_left = { label = "Ⓢ", command = "$ModifierOn:ShiftLeft" }
+left_down_hold_down = { label = "Ⓒ", command = "$ModifierOn:ControlLeft" }
+left_down_hold_up = { label = "Ⓐ", command = "$ModifierOn:AltLeft" }
+left_down_hold_right = { label = "Ⓜ", command = "$ModifierOn:MetaLeft" }
+
+[layouts.az_upper_buffer.cells.r2c0]
+label = "A"
+center = "A"
+left = "I"
+left_down = "I"
+left_down_right = "I'm "
+up = "U"
+right = "E"
+down = "O"
+up_down = "Y"
+up_down_up = "You"
+left_right = "Ing"
+left_up_right = "Igh"
+
+[layouts.az_upper_buffer.cells.r2c1]
+label = "N"
+center = "N"
+left = "K"
+up = "T"
+right = "P"
+down = "S"
+up_down = "D"
+right_left = "B"
+left_up = "CK"
+left_right = "G"
+down_up = "Z"
+left_down_right_up = "Good"
+up_left_down_right = "Tion"
+
+[layouts.az_upper_buffer.cells.r2c2]
+label = "⌫"
+center = { label = "⌫", command = "$Backspace", repeat = true }
+left = { label = "⇍", command = "$UndoLastInsert" }
+
+[layouts.az_upper_buffer.cells.r3c0]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = ". "
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveAnchor:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveAnchor:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.az_upper_buffer.cells.r3c1]
+name = "space"
+label = "␣"
+center = { label = "␣", command = "$KeyOrInsert: " }
+up = { label = "⇧", command = "$SwitchLayout:az" }
+up_left = { label = "⇪", command = "$SwitchLayout:az_upper" }
+up_down_right = ". "
+up_down = { label = ".", command = "$KeyOrInsert:." }
+up_down_left = ", "
+up_down_up = "!"
+up_down_up_left = "?"
+up_left_down = { label = "↶", command = "$Undo" }
+up_right_down = { label = "↷", command = "$Redo" }
+left_right = { label = "⧉←", command = "$Copy" }
+right_left = { label = "⧉→", command = "$Paste" }
+left = { label = "←", command = "$CursorMove:-1", repeat = true }
+right = { label = "→", command = "$CursorMove:1", repeat = true }
+left_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+left_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+right_up = { label = "↑", command = "$CursorMove:0:-1", repeat = true }
+right_down = { label = "↓", command = "$CursorMove:0:1", repeat = true }
+left_right_left = { label = "↞", command = "$Key:Home" }
+right_left_right = { label = "↠", command = "$Key:End" }
+down_left = { label = "🔍", command = "$FindCharEnterPrev:anyCase" }
+down_right = { label = "🔎", command = "$FindCharEnterNext:anyCase" }
+down_up = { label = "🎯", command = "$FindCharReplay" }
+down_up_down = { label = "✜", command = [ "$SwitchLayout:mover", "$SetTarget:buffer" ] }
+down_left_up = { label = "↤", command = "$SelectionMoveActive:-1", repeat = true }
+down_right_up = { label = "↦", command = "$SelectionMoveActive:1", repeat = true }
+left_right_up_down = { label = "⊞", command = "$SelectAllText" }
+right_left_up_down = { label = "⊞", command = "$SelectAllText" }
+
+[layouts.az_upper_buffer.cells.r3c2]
+name = "enter"
+label = "↵"
+center = { label = "↵", command = "$Enter" }
+
+# ---- end Layout: az_upper_buffer ----
+

@@ -1,0 +1,4 @@
+Initial release.
+
+- Core keyboard logic and sensible default config
+- Companion app (tutorial, explainers, config editor GUI)

@@ -1,0 +1,96 @@
+name: iosApp
+
+options:
+  deploymentTarget:
+    iOS: "14.0"
+
+configFiles:
+  Debug: Configuration/Config.xcconfig
+  Release: Configuration/Config.xcconfig
+
+settings:
+  base:
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targetTemplates:
+  KotlinShared:
+    settings:
+      base:
+        ARCHS: arm64
+        FRAMEWORK_SEARCH_PATHS:
+          - $(inherited)
+          - $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS:
+          - $(inherited)
+          - -framework
+          - Shared
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    preBuildScripts:
+      - name: Compile Kotlin Framework
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "YES" = "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" ]; then
+            echo "Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \"YES\""
+            exit 0
+          fi
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+
+targets:
+  iosApp:
+    type: application
+    platform: iOS
+    templates: [KotlinShared]
+    sources:
+      - iosApp
+    dependencies:
+      - target: iosKeyboard
+    settings:
+      base:
+        PRODUCT_NAME: Brick
+        PRODUCT_BUNDLE_IDENTIFIER: io.scottmckenzie.brick
+        INFOPLIST_FILE: iosApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: iosApp/iosApp.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/Frameworks"
+
+  iosKeyboard:
+    type: app-extension
+    platform: iOS
+    templates: [KotlinShared]
+    sources:
+      - iosKeyboard
+    settings:
+      base:
+        PRODUCT_NAME: BrickKeyboard
+        PRODUCT_BUNDLE_IDENTIFIER: io.scottmckenzie.brick.keyboard
+        INFOPLIST_FILE: iosKeyboard/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: iosKeyboard/BrickKeyboard.entitlements
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+    # The Gradle step embeds Shared into every target it runs in. The keyboard
+    # loads the copy embedded in the app instead.
+    postBuildScripts:
+      - name: Remove embedded Shared framework
+        basedOnDependencyAnalysis: false
+        script: |
+          rm -rf "$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/Shared.framework"
+
+schemes:
+  iosApp:
+    build:
+      targets:
+        iosApp: all

@@ -1,0 +1,11 @@
+<p>Es posible deslizar o tocar las teclas para introducir texto y realizar operaciones habituales de edición, como mover el cursor, seleccionar texto, o copiar y pegar.</p>
+<p>El texto puede editarse mediante un editor integrado en el propio teclado y, posteriormente, aplicarse de una sola vez al campo de destino.</p>
+<p>El teclado es altamente personalizable; la aplicación complementaria incluye una interfaz gráfica (GUI) para gestionar distintas configuraciones, además de tutoriales y guías paso a paso sobre su funcionamiento.</p>
+<p>Aunque, en teoría, es posible crear distribuciones de teclado para otros idiomas, solo se incluye una configuración en inglés. No se admiten idiomas que requieran procesos de composición de caracteres.</p>
+<p>No se recopilan datos y la aplicación no utiliza Internet.</p>
+<p>Limitaciones:</p>
+<ul>
+	<li>El código ha sido generado al 100 % mediante inteligencia artificial.</li>
+	<li>No incluye corrector ortográfico ni función de mayúsculas automáticas.</li>
+	<li>No es accesible para usuarios que emplean lectores de pantalla.</li>
+</ul>

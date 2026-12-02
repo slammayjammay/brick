@@ -1,0 +1,10 @@
+html {
+	color-scheme: dark;
+}
+body {
+	margin: 0;
+}
+#ComposeTarget {
+	position: fixed;
+	inset: 0;
+}

@@ -1,0 +1,11 @@
+<p>Keys can be swiped and tapped to insert text and perform common text editing operations like cursor movement, text selection, and copying and pasting.</p>
+<p>Text can be edited using the in-keyboard draft editor and then applied all at once to the host field.</p>
+<p>The keyboard is very customizable and the companion app comes with a GUI to edit and manage different configs, as well as tutorials and walkthroughs for learning how the keyboard works.</p>
+<p>Non-English layouts can theoretically be created, however only one English layout is included. Languages that require composition are not supported.</p>
+<p>No data is collected and nothing uses the internet.</p>
+<p>Caveats:</p>
+<ul>
+	<li>Code is 100% AI-generated</li>
+	<li>Doesn't come with spell check or auto-capitalization</li>
+	<li>Not screen reader accessible</li>
+</ul>
